@@ -131,7 +131,7 @@ Crie um arquivo `.env` na raiz do projeto com base no `.env.example`:
 
 1. **Clone o repositório e instale as dependências:**
 ```bash
-git clone [https://github.com/Tulioakar96/sistema-aluguel-automoveis-diaw.git](https://github.com/Tulioakar96/sistema-aluguel-automoveis-diaw.git)
+git clone [https://github.com/TulioFurst/sistema-aluguel-automoveis-diaw.git](https://github.com/TulioFurst/sistema-aluguel-automoveis-diaw.git)
 cd sistema-aluguel-automoveis-diaw
 npm install
 ```
@@ -233,7 +233,7 @@ sistema-aluguel-automoveis/
 
 | 👤 Nome | :octocat: GitHub | 📤 E-mail |
 |---------|-----------------|-----------|
-| **Túlio Furst Akar** | [@Tulioakar96](https://github.com/Tulioakar96) | `takar@sga.pucminas.br` |
+| **Túlio Furst Akar** | [@TulioFurst](https://github.com/TulioFurst) | `takar@sga.pucminas.br` |
 
 ---
 
