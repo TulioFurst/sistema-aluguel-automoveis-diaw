@@ -27,7 +27,7 @@
 ![Express](https://img.shields.io/badge/Express-4.19-000000?style=for-the-badge&logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![EJS](https://img.shields.io/badge/EJS-Templates-B4CA65?style=for-the-badge)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Puro-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
 ---
 
@@ -89,7 +89,7 @@ O sistema resolve o controle de solicitações de aluguel desde a abertura do pe
 
 ### 💻 Front-end (Camada View)
 * **Template Engine:** EJS (Embedded JavaScript Templates)
-* **Estilização:** Bootstrap 5.3 e HTML5/CSS3
+* **Estilização:** CSS3 Puro (Flexbox, Grid Layout e Custom Properties) e HTML5
 
 ### 🖥️ Back-end (Camadas Model & Controller)
 * **Runtime:** Node.js (v20+)
