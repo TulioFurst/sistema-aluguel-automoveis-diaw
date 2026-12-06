@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<!-- Hero Card estilo SIXT -->
+<div class="card-dark p-4 p-md-5 mb-4 position-relative overflow-hidden">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="badge rounded-pill mb-2 px-3 py-2" style="background: rgba(245,169,184,0.15); color: #F5A9B8;">
+        PAINEL DE CONTROLE • ARQUITETURA MVC
+      </span>
+      <h1 class="fw-bold display-6 mb-2">Olá, <%= usuarioLogado.nome %></h1>
+      <p class="text-secondary mb-4">
+        Gerencie solicitações de aluguel de veículos, acompanhe avaliações financeiras em tempo real e controle contratos de crédito.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="/pedidos/novo" class="btn-trans btn-trans-cta">
+          <div>NOVO PEDIDO DE ALUGUEL <small>Selecionar Veículo & Datas</small></div>
+          <i class="bi bi-chevron-right fs-5"></i>
+        </a>
+        <a href="/pedidos" class="nav-pill-item px-4 py-2">Ver Todos os Pedidos</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cards de Métricas -->
+<div class="row g-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card-dark p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-secondary small fw-bold text-uppercase">Clientes</span>
+        <i class="bi bi-people fs-4" style="color: var(--trans-blue);"></i>
+      </div>
+      <h2 class="fw-bold mb-2"><%= totais.clientes %></h2>
+      <a href="/clientes" class="small text-decoration-none fw-semibold" style="color: var(--trans-blue);">Gerenciar clientes →</a>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <div class="card-dark p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-secondary small fw-bold text-uppercase">Automóveis</span>
+        <i class="bi bi-car-front fs-4" style="color: var(--trans-pink);"></i>
+      </div>
+      <h2 class="fw-bold mb-2"><%= totais.automoveis %></h2>
+      <a href="/automoveis" class="small text-decoration-none fw-semibold" style="color: var(--trans-pink);">Ver frota →</a>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <div class="card-dark p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-secondary small fw-bold text-uppercase">Agentes</span>
+        <i class="bi bi-bank fs-4 text-white"></i>
+      </div>
+      <h2 class="fw-bold mb-2"><%= totais.agentes %></h2>
+      <a href="/agentes" class="small text-decoration-none fw-semibold text-white">Empresas & Bancos →</a>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <div class="card-dark p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-secondary small fw-bold text-uppercase">Pedidos</span>
+        <i class="bi bi-file-earmark-check fs-4" style="color: var(--trans-blue);"></i>
+      </div>
+      <h2 class="fw-bold mb-2"><%= totais.pedidos %></h2>
+      <a href="/pedidos" class="small text-decoration-none fw-semibold" style="color: var(--trans-blue);">Acompanhar status →</a>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

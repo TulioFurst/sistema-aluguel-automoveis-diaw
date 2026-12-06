@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<div class="card-dark p-4 p-md-5">
+  <h3 class="fw-bold mb-1"><%= cliente ? 'Editar Cliente' : 'Novo Cliente' %></h3>
+  <p class="text-secondary small mb-4">Preencha os dados cadastrais e até 3 entidades empregadoras com seus rendimentos.</p>
+
+  <form action="<%= cliente ? '/clientes/' + cliente._id + '?_method=PUT' : '/clientes' %>" method="POST">
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label">Nome Completo</label><input type="text" name="nome" class="form-control" value="<%= cliente ? cliente.nome : '' %>" required></div>
+      <div class="col-md-3 mb-3"><label class="form-label">CPF</label><input type="text" name="cpf" class="form-control" value="<%= cliente ? cliente.cpf : '' %>" required></div>
+      <div class="col-md-3 mb-3"><label class="form-label">RG</label><input type="text" name="rg" class="form-control" value="<%= cliente ? cliente.rg : '' %>" required></div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label">Endereço</label><input type="text" name="endereco" class="form-control" value="<%= cliente ? cliente.endereco : '' %>" required></div>
+      <div class="col-md-6 mb-3"><label class="form-label">Profissão</label><input type="text" name="profissao" class="form-control" value="<%= cliente ? cliente.profissao : '' %>" required></div>
+    </div>
+
+    <h6 class="fw-bold mt-3 mb-3 text-uppercase small" style="color: var(--trans-blue);">Vínculos Empregatícios e Rendimentos (Até 3)</h6>
+    <% for (let i = 0; i < 3; i++) { const v = (cliente && cliente.vinculos[i]) ? cliente.vinculos[i] : { entidadeEmpregadora: '', rendimento: '' }; %>
+      <div class="row mb-2">
+        <div class="col-md-7 mb-2 mb-md-0">
+          <input type="text" name="entidadeEmpregadora" class="form-control" placeholder="Entidade Empregadora <%= i + 1 %>" value="<%= v.entidadeEmpregadora %>">
+        </div>
+        <div class="col-md-5">
+          <input type="number" step="0.01" name="rendimento" class="form-control" placeholder="Rendimento Mensal (R$)" value="<%= v.rendimento %>">
+        </div>
+      </div>
+    <% } %>
+
+    <div class="d-flex justify-content-end align-items-center gap-3 mt-4 pt-3 border-top border-secondary border-opacity-25">
+      <a href="/clientes" class="btn-ghost-pink">Cancelar</a>
+      <button type="submit" class="btn-trans btn-trans-cta">
+        <div>SALVAR CLIENTE <small>Confirmar Dados</small></div>
+        <i class="bi bi-chevron-right fs-5"></i>
+      </button>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

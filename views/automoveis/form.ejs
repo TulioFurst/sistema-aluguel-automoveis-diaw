@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<div class="card-dark p-4 p-md-5">
+  <h3 class="fw-bold mb-1"><%= automovel ? 'Editar Automóvel' : 'Novo Automóvel' %></h3>
+  <p class="text-secondary small mb-4">Informe os dados técnicos e o proprietário atual do veículo.</p>
+  <form action="<%= automovel ? '/automoveis/' + automovel._id + '?_method=PUT' : '/automoveis' %>" method="POST">
+    <div class="row">
+      <div class="col-md-4 mb-3"><label class="form-label">Marca</label><input type="text" name="marca" class="form-control" value="<%= automovel ? automovel.marca : '' %>" required></div>
+      <div class="col-md-4 mb-3"><label class="form-label">Modelo</label><input type="text" name="modelo" class="form-control" value="<%= automovel ? automovel.modelo : '' %>" required></div>
+      <div class="col-md-4 mb-3"><label class="form-label">Ano</label><input type="number" name="ano" class="form-control" value="<%= automovel ? automovel.ano : '' %>" required></div>
+    </div>
+    <div class="row">
+      <div class="col-md-3 mb-3"><label class="form-label">Placa</label><input type="text" name="placa" class="form-control" value="<%= automovel ? automovel.placa : '' %>" required></div>
+      <div class="col-md-3 mb-3"><label class="form-label">Matrícula / ID</label><input type="text" name="matricula" class="form-control" value="<%= automovel ? automovel.matricula : '' %>" required></div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label">Tipo de Proprietário</label>
+        <select name="proprietarioTipo" class="form-select" required>
+          <option value="Empresa" <%= automovel && automovel.proprietarioTipo === 'Empresa' ? 'selected' : '' %>>Empresa</option>
+          <option value="Banco" <%= automovel && automovel.proprietarioTipo === 'Banco' ? 'selected' : '' %>>Banco</option>
+          <option value="Cliente" <%= automovel && automovel.proprietarioTipo === 'Cliente' ? 'selected' : '' %>>Cliente</option>
+        </select>
+      </div>
+      <div class="col-md-3 mb-3"><label class="form-label">Nome do Proprietário</label><input type="text" name="proprietarioNome" class="form-control" value="<%= automovel ? automovel.proprietarioNome : '' %>" required></div>
+    </div>
+    <div class="d-flex justify-content-end align-items-center gap-3 mt-4 pt-3 border-top border-secondary border-opacity-25">
+      <a href="/automoveis" class="btn-ghost-pink">Cancelar</a>
+      <button type="submit" class="btn-trans btn-trans-cta">
+        <div>SALVAR VEÍCULO <small>Atualizar Frota</small></div>
+        <i class="bi bi-chevron-right fs-5"></i>
+      </button>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

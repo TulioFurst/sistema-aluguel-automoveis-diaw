@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+<div class="row justify-content-center my-4">
+  <div class="col-lg-7">
+    <div class="stepper-bar">
+      <span class="step-pill active">1 - Perfil e Credenciais</span>
+      <span class="step-pill">2 - Dados Cadastrais</span>
+    </div>
+    <div class="card-dark p-4 p-md-5">
+      <h3 class="fw-bold mb-1">Cadastro no Sistema</h3>
+      <p class="text-secondary small mb-4">Escolha seu perfil de acesso para habilitar as operações correspondentes.</p>
+      <form action="/registro" method="POST">
+        <div class="mb-3">
+          <label class="form-label">Perfil de Acesso</label>
+          <select name="perfil" id="perfilSelect" class="form-select" onchange="toggleCampos()" required>
+            <option value="cliente">Cliente (Pessoa Física)</option>
+            <option value="agente">Agente Autorizado (Empresa ou Banco)</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Nome Completo / Razão Social</label>
+          <input type="text" name="nome" class="form-control" required>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label">E-mail</label><input type="email" name="email" class="form-control" required></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Senha</label><input type="password" name="senha" class="form-control" required></div>
+        </div>
+        <div class="mb-3"><label class="form-label">Endereço</label><input type="text" name="endereco" class="form-control" required></div>
+
+        <div id="camposCliente">
+          <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label">CPF</label><input type="text" name="cpf" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label class="form-label">RG</label><input type="text" name="rg" class="form-control"></div>
+          </div>
+          <div class="mb-3"><label class="form-label">Profissão</label><input type="text" name="profissao" class="form-control"></div>
+        </div>
+
+        <div id="camposAgente" style="display:none;">
+          <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label">CNPJ</label><input type="text" name="cnpj" class="form-control"></div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tipo de Agente</label>
+              <select name="tipoAgente" class="form-select">
+                <option value="Empresa">Empresa</option>
+                <option value="Banco">Banco</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4 pt-2 border-top border-secondary border-opacity-25">
+          <a href="/login" class="btn-ghost-pink ps-0">Voltar ao Login</a>
+          <button type="submit" class="btn-trans btn-trans-cta">
+            <div>CONCLUIR CADASTRO <small>Salvar e Continuar</small></div>
+            <i class="bi bi-chevron-right fs-5"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+function toggleCampos() {
+  const perfil = document.getElementById('perfilSelect').value;
+  document.getElementById('camposCliente').style.display = perfil === 'cliente' ? 'block' : 'none';
+  document.getElementById('camposAgente').style.display = perfil === 'agente' ? 'block' : 'none';
+}
+</script>
+<%- include('partials/footer') %>

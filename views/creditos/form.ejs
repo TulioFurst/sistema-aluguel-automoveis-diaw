@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="card-dark p-4 p-md-5">
+  <h3 class="fw-bold mb-1">Novo Contrato de Crédito</h3>
+  <p class="text-secondary small mb-4">Concessão exclusiva por agentes cadastrados com perfil <strong class="text-white">Banco</strong>.</p>
+  <form action="/creditos" method="POST">
+    <div class="mb-3">
+      <label class="form-label">Pedido de Aluguel</label>
+      <select name="pedido" class="form-select" required>
+        <% pedidos.forEach(p => { %>
+          <option value="<%= p._id %>"><%= p.cliente.nome %> — <%= p.automovel.marca %> <%= p.automovel.modelo %> (<%= p.status %>)</option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Banco Responsável pela Concessão</label>
+      <select name="banco" class="form-select" required>
+        <% bancos.forEach(b => { %>
+          <option value="<%= b._id %>"><%= b.nome %> (CNPJ: <%= b.cnpj %>)</option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-3"><label class="form-label">Valor Financiado (R$)</label><input type="number" step="0.01" name="valorFinanciado" class="form-control" required></div>
+      <div class="col-md-4 mb-3"><label class="form-label">Prazo (meses)</label><input type="number" name="prazoMeses" class="form-control" required></div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Situação</label>
+        <select name="situacao" class="form-select">
+          <option value="Ativo">Ativo</option>
+          <option value="Pendente">Pendente</option>
+          <option value="Quitado">Quitado</option>
+        </select>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end align-items-center gap-3 mt-4 pt-3 border-top border-secondary border-opacity-25">
+      <a href="/creditos" class="btn-ghost-pink">Cancelar</a>
+      <button type="submit" class="btn-trans btn-trans-cta">
+        <div>VINCULAR CONTRATO <small>Confirmar Crédito</small></div>
+        <i class="bi bi-chevron-right fs-5"></i>
+      </button>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

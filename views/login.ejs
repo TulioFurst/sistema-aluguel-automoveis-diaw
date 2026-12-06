@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<div class="row justify-content-center align-items-center" style="min-height: 82vh;">
+  <div class="col-md-5 col-lg-4">
+    <div class="text-center mb-4">
+      <div class="brand-logo justify-content-center fs-2"><i class="bi bi-car-front-fill"></i> AUTORENT</div>
+      <p class="text-secondary small mt-1">Acesso ao sistema de locação e avaliação financeira</p>
+    </div>
+    <div class="card-dark p-4">
+      <form action="/login" method="POST">
+        <div class="mb-3">
+          <label class="form-label">E-mail de Acesso</label>
+          <input type="email" name="email" class="form-control" required placeholder="cliente@teste.com">
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Senha</label>
+          <input type="password" name="senha" class="form-control" required placeholder="••••••••">
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <a href="/registro" class="btn-ghost-pink ps-0">Criar Conta</a>
+          <button type="submit" class="btn-trans btn-trans-cta">
+            <div>ENTRAR <small>Acessar Painel</small></div>
+            <i class="bi bi-chevron-right fs-5"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

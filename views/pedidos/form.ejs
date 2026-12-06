@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+<div class="stepper-bar">
+  <span class="step-pill active">1 - Veículo e Período</span>
+  <span class="step-pill">2 - Análise Financeira</span>
+  <span class="step-pill">3 - Execução do Contrato</span>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card-dark p-4">
+      <h4 class="fw-bold mb-1"><%= pedido ? 'Editar Pedido de Aluguel' : 'Novo Pedido de Aluguel' %></h4>
+      <p class="text-secondary small mb-4">Selecione o veículo desejado e as datas de retirada e devolução.</p>
+
+      <form id="formPedido" action="<%= pedido ? '/pedidos/' + pedido._id + '?_method=PUT' : '/pedidos' %>" method="POST">
+        <% if (usuarioLogado.perfil === 'agente' || !usuarioLogado.clienteId) { %>
+          <div class="mb-3">
+            <label class="form-label">Cliente Solicitante</label>
+            <select name="cliente" class="form-select" required>
+              <% clientes.forEach(c => { %>
+                <option value="<%= c._id %>" <%= pedido && String(pedido.cliente) === String(c._id) ? 'selected' : '' %>><%= c.nome %> (<%= c.cpf %>)</option>
+              <% }) %>
+            </select>
+          </div>
+        <% } %>
+
+        <div class="mb-3">
+          <label class="form-label">Automóvel</label>
+          <select name="automovel" class="form-select" required>
+            <% automoveis.forEach(a => { %>
+              <option value="<%= a._id %>" <%= pedido && String(pedido.automovel) === String(a._id) ? 'selected' : '' %>><%= a.marca %> <%= a.modelo %> — Placa <%= a.placa %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label"><i class="bi bi-calendar-event text-info me-1"></i> Data de Retirada</label>
+            <input type="date" name="dataInicio" class="form-control" value="<%= pedido ? pedido.dataInicio.toISOString().split('T')[0] : '' %>" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label"><i class="bi bi-calendar-check text-info me-1"></i> Data de Retorno</label>
+            <input type="date" name="dataFim" class="form-control" value="<%= pedido ? pedido.dataFim.toISOString().split('T')[0] : '' %>" required>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Card lateral de ação estilo Print 2 -->
+  <div class="col-lg-4">
+    <div class="card-dark p-4">
+      <h5 class="fw-bold mb-1">DADOS DA <span style="color: var(--trans-pink);">SOLICITAÇÃO</span></h5>
+      <p class="text-secondary small mb-4">Confira o veículo e as datas ao lado e clique em confirmar para enviar para análise.</p>
+      <button type="submit" form="formPedido" class="btn-trans btn-trans-cta w-100 justify-content-between mb-2">
+        <div>SALVAR PEDIDO <small>Enviar para Análise</small></div>
+        <i class="bi bi-chevron-right fs-5"></i>
+      </button>
+      <div class="text-center">
+        <a href="/pedidos" class="btn-ghost-pink">Cancelar e Voltar</a>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

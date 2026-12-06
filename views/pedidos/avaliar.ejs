@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+<div class="stepper-bar">
+  <span class="step-pill">1 - Pedido Solicitado</span>
+  <span class="step-pill active">2 - Avaliação Financeira</span>
+  <span class="step-pill">3 - Status Final</span>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card-dark p-4">
+      <h4 class="fw-bold mb-1">Avaliação Financeira do Pedido</h4>
+      <p class="text-secondary small mb-4">
+        Cliente: <strong class="text-white"><%= pedido.cliente.nome %></strong> • Veículo: <strong class="text-white"><%= pedido.automovel.marca %> <%= pedido.automovel.modelo %></strong>
+      </p>
+      <form id="formAvaliar" action="/pedidos/<%= pedido._id %>/avaliar" method="POST">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Agente Responsável</label>
+            <select name="agenteId" class="form-select" required>
+              <% agentes.forEach(ag => { %>
+                <option value="<%= ag._id %>"><%= ag.nome %> (<%= ag.tipo %>)</option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Parecer Financeiro</label>
+            <select name="parecer" class="form-select" required>
+              <option value="aprovado">Aprovado</option>
+              <option value="reprovado">Reprovado</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" name="iniciarExecucao" value="sim" class="form-check-input" id="execCheck">
+          <label class="form-check-label small text-light" for="execCheck">Caso aprovado, colocar imediatamente como "Contrato em execução"</label>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Observação / Justificativa</label>
+          <textarea name="observacao" class="form-control" rows="3" required placeholder="Descreva o motivo do parecer financeiro..."></textarea>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-dark p-4">
+      <h5 class="fw-bold mb-1">EMITIR <span style="color: var(--trans-blue);">PARECER</span></h5>
+      <p class="text-secondary small mb-4">O status do pedido será atualizado automaticamente após o registro.</p>
+      <button type="submit" form="formAvaliar" class="btn-trans btn-trans-cta w-100 justify-content-between mb-2">
+        <div>REGISTRAR AVALIAÇÃO <small>Atualizar Status</small></div>
+        <i class="bi bi-chevron-right fs-5"></i>
+      </button>
+      <div class="text-center"><a href="/pedidos" class="btn-ghost-pink">Cancelar</a></div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

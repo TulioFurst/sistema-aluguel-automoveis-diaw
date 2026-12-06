@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h2 class="fw-bold mb-0">Pedidos de Aluguel</h2>
+    <span class="text-secondary small">Acompanhe solicitações, pareceres financeiros e status</span>
+  </div>
+  <a href="/pedidos/novo" class="btn-trans"><i class="bi bi-plus-lg"></i> Novo Pedido</a>
+</div>
+
+<div class="card-dark overflow-hidden">
+  <div class="table-responsive">
+    <table class="table-custom">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Automóvel</th>
+          <th>Período</th>
+          <th>Status</th>
+          <th>Avaliação Financeira</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% pedidos.forEach(p => { %>
+          <tr>
+            <td class="fw-semibold"><%= p.cliente ? p.cliente.nome : '-' %></td>
+            <td><%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo : '-' %> <span class="text-secondary small">(<%= p.automovel ? p.automovel.placa : '' %>)</span></td>
+            <td class="small"><%= new Date(p.dataInicio).toLocaleDateString('pt-BR') %> → <%= new Date(p.dataFim).toLocaleDateString('pt-BR') %></td>
+            <td>
+              <span class="badge-status <%= p.status === 'Aprovado' || p.status === 'Contrato em execução' ? 'badge-aprovado' : p.status === 'Reprovado' || p.status === 'Cancelado' ? 'badge-reprovado' : 'badge-analise' %>">
+                <%= p.status %>
+              </span>
+            </td>
+            <td class="small">
+              <% if (p.avaliacaoFinanceira) { %>
+                <div><strong><%= p.avaliacaoFinanceira.agente ? p.avaliacaoFinanceira.agente.nome : '' %></strong></div>
+                <div class="text-secondary"><%= p.avaliacaoFinanceira.parecer.toUpperCase() %> — <%= p.avaliacaoFinanceira.observacao || '-' %></div>
+              <% } else { %>
+                <span class="text-secondary">Aguardando análise</span>
+              <% } %>
+            </td>
+            <td class="text-end">
+              <% if (p.status !== 'Cancelado') { %>
+                <div class="d-inline-flex gap-2 align-items-center">
+                  <a href="/pedidos/<%= p._id %>/editar" class="btn btn-sm btn-outline-light rounded-pill px-3">Editar</a>
+                  <% if (usuarioLogado.perfil === 'agente') { %>
+                    <a href="/pedidos/<%= p._id %>/avaliar" class="btn-trans py-1 px-3 small">Avaliar</a>
+                  <% } %>
+                  <form action="/pedidos/<%= p._id %>/cancelar" method="POST" class="d-inline">
+                    <button class="btn-ghost-pink py-1 px-2">Cancelar</button>
+                  </form>
+                </div>
+              <% } else { %>
+                <span class="text-secondary small">Encerrado</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

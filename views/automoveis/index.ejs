@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h2 class="fw-bold mb-0">Frota & Automóveis</h2>
+    <span class="text-secondary small">Controle de veículos e identificação de proprietários</span>
+  </div>
+  <a href="/automoveis/novo" class="btn-trans"><i class="bi bi-plus-lg"></i> Novo Automóvel</a>
+</div>
+
+<div class="card-dark overflow-hidden">
+  <div class="table-responsive">
+    <table class="table-custom">
+      <thead>
+        <tr><th>Marca / Modelo</th><th>Ano</th><th>Placa</th><th>Matrícula</th><th>Proprietário Atual</th><th class="text-end">Ações</th></tr>
+      </thead>
+      <tbody>
+        <% automoveis.forEach(a => { %>
+          <tr>
+            <td class="fw-semibold"><%= a.marca %> <%= a.modelo %></td>
+            <td><%= a.ano %></td>
+            <td><span class="badge bg-dark border border-secondary"><%= a.placa %></span></td>
+            <td class="text-secondary"><%= a.matricula %></td>
+            <td><span class="badge-status badge-analise me-1"><%= a.proprietarioTipo %></span> <%= a.proprietarioNome %></td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-2 align-items-center">
+                <a href="/automoveis/<%= a._id %>/editar" class="btn btn-sm btn-outline-light rounded-pill px-3">Editar</a>
+                <form action="/automoveis/<%= a._id %>?_method=DELETE" method="POST" class="d-inline">
+                  <button class="btn-ghost-pink py-1 px-2" onclick="return confirm('Excluir automóvel?')">Excluir</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

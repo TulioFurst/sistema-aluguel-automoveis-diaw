@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<div class="card-dark p-4 p-md-5">
+  <h3 class="fw-bold mb-1">Novo Agente Autorizado</h3>
+  <p class="text-secondary small mb-4">Cadastre uma Empresa ou Banco para avaliação de pedidos e crédito.</p>
+  <form action="/agentes" method="POST">
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label">Nome / Razão Social</label><input type="text" name="nome" class="form-control" required></div>
+      <div class="col-md-3 mb-3"><label class="form-label">CNPJ</label><input type="text" name="cnpj" class="form-control" required></div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label">Tipo</label>
+        <select name="tipo" class="form-select" required>
+          <option value="Empresa">Empresa</option>
+          <option value="Banco">Banco</option>
+        </select>
+      </div>
+    </div>
+    <div class="mb-3"><label class="form-label">Endereço</label><input type="text" name="endereco" class="form-control" required></div>
+    <div class="d-flex justify-content-end align-items-center gap-3 mt-4 pt-3 border-top border-secondary border-opacity-25">
+      <a href="/agentes" class="btn-ghost-pink">Cancelar</a>
+      <button type="submit" class="btn-trans btn-trans-cta">
+        <div>SALVAR AGENTE <small>Confirmar Registro</small></div>
+        <i class="bi bi-chevron-right fs-5"></i>
+      </button>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>
